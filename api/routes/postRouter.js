@@ -2,19 +2,20 @@
 import { Router } from "express";
 import * as postController from "../controllers/postController.js";
 import * as commentController from "../controllers/commentController.js";
+import { authenticate, requireAuthor } from "../middleware/auth.js";
 
 const postRouter = Router();
 
 // posts
 postRouter.get("/", postController.getPosts)
-postRouter.post("/", postController.createPost)
+postRouter.post("/", authenticate, requireAuthor, postController.createPost)
 postRouter.get("/:postId", postController.getPost)
-postRouter.put("/:postId", postController.updatePost)
-postRouter.delete("/:postId", postController.deletePost)
+postRouter.put("/:postId", authenticate, requireAuthor, postController.updatePost)
+postRouter.delete("/:postId", authenticate, requireAuthor, postController.deletePost)
 
 // comments
-postRouter.post("/:postId/comments", commentController.createComment)
-postRouter.put("/:postId/comments/:commentId", commentController.updateComment)
-postRouter.delete("/:postId/comments/:commentId", commentController.deleteComment)
+postRouter.post("/:postId/comments", authenticate, commentController.createComment)
+postRouter.put("/:postId/comments/:commentId", authenticate, commentController.updateComment)
+postRouter.delete("/:postId/comments/:commentId", authenticate, commentController.deleteComment)
 
 export default postRouter;
