@@ -3,8 +3,9 @@
 // imports
 import "dotenv/config";
 import express from "express";
-import { login, logout } from "./controllers/loginController.js";
-
+import signupRouter from "./routes/signupRouter.js";
+import { login } from "./controllers/loginController.js";
+import postRouter from "./routes/postRouter.js"
 const app = express();
 
 // middleware
@@ -15,9 +16,14 @@ app.get("/", (req, res) => {
     res.json({ message: "Blog API is running" })
 })
 app.post("/log-in", login);
-app.post("/log-out", logout);
 app.use("/sign-up", signupRouter);
 app.use("/post", postRouter);
+
+// error handler goes last
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: "Something went wrong" });
+});
 
 // port listener
 const PORT = process.env.PORT || 3000;
