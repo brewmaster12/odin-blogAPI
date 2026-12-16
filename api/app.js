@@ -3,6 +3,8 @@
 // imports
 import "dotenv/config";
 import express from "express";
+import passport from "passport";
+import "./config/passport.js"
 import signupRouter from "./routes/signupRouter.js";
 import { login } from "./controllers/loginController.js";
 import postRouter from "./routes/postRouter.js"
@@ -10,6 +12,7 @@ const app = express();
 
 // middleware
 app.use(express.json()); // parse JSON request bodies
+app.use(passport.initialize());
 
 // routes
 app.get("/", (req, res) => {
