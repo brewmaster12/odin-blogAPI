@@ -13,10 +13,11 @@ export const login = async (req, res) => {
     return res.status(401).json({ error: "Incorrect username or password" })
   }
 
+  // jsonwebtoken
   const token = jwt.sign(
-    { id: user.id, role: user.role },
-    process.env.JWT_SECRET,
-    { expiresIn: "7d" }
+    { id: user.id, role: user.role }, // payload
+    process.env.JWT_SECRET,           // secretOrPrivateKey
+    { expiresIn: "7d" }               // [options, callback]
   )
   res.json({ token })
 }
