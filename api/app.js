@@ -17,7 +17,7 @@ app.get("/", (req, res) => {
 })
 app.post("/log-in", login);
 app.use("/sign-up", signupRouter);
-app.use("/post", postRouter);
+app.use("/posts", postRouter);
 
 // error handler goes last
 app.use((err, req, res, next) => {

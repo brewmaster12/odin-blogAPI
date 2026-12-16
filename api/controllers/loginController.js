@@ -4,7 +4,8 @@ import bcrypt from "bcryptjs";
 import { prisma } from "../lib/prisma.js";
 
 export const login = async (req, res) => {
-  const { username, password } = req.body;
+  const username = req.body.username.toLowerCase();
+  const { password } = req.body;
 
   const user = await prisma.user.findUnique({ where: { username } })
   const match = user && (await bcrypt.compare(password, user.password))
@@ -15,7 +16,7 @@ export const login = async (req, res) => {
   const token = jwt.sign(
     { id: user.id, role: user.role },
     process.env.JWT_SECRET,
-    { expiration: "7d" }
+    { expiresIn: "7d" }
   )
   res.json({ token })
 }

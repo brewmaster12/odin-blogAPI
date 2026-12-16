@@ -28,11 +28,11 @@ export const signupPost = [
                 data: { username: req.body.username, password: hashedPassword },
                 select: { id: true, username: true },
             })
-            return res.stuats(201).json({ user });
+            return res.status(201).json({ user });
         } catch (err) {
             if (err.code === "P2002") {
                 return res.status(400).json({
-                    error: [{ msg: "That username is already taken" }]
+                    errors: [{ msg: "That username is already taken" }]
                 })
             }
             return next(err);
