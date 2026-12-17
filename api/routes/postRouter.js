@@ -14,7 +14,7 @@ postRouter.put("/:postId", authenticate, requireAuthor, postController.updatePos
 postRouter.delete("/:postId", authenticate, requireAuthor, postController.deletePost)
 
 // comments
-postRouter.post("/:postId/comments", authenticate, commentController.createComment)
+postRouter.post("/:postId/comments", authenticate, commentController.makeComment)
 postRouter.put("/:postId/comments/:commentId", authenticate, commentController.updateComment)
 postRouter.delete("/:postId/comments/:commentId", authenticate, commentController.deleteComment)
 
