@@ -11,14 +11,27 @@ export const getPosts = async (req, res) => {
 }
 
 export const createPost = async (req, res) => {
-    
+    const { title, content, published } = req.body;
+    if (!title || !content) {
+        return res.status(400).json({ error: "Title and content are required" })
+    }
+
+    const post = await prisma.post.create({
+        data: {
+            title,
+            content,
+            published: published === true,
+            authorId: req.user.id,
+        }
+    })
+    res.status(201).json({ post });    
 }
 
 export const getPost = async (req, res) => {
     const post = await prisma.post.findFirst({
         where: {
-            id: Number(req.params.id),
-            // published: true,
+            id: Number(req.params.postId),
+            published: true,
         },
         include: {
             author: { select: { username: true } },
@@ -33,9 +46,32 @@ export const getPost = async (req, res) => {
 }
 
 export const updatePost = async (req, res) => {
-    
+    const id = Number(req.params.postId);
+    if (!Number.isInteger(id)) {
+        return res.status(400).json({ error: "Invalid post id" });
+    }
+
+    const existing = await prisma.post.findFirst({
+        where: { id, authorId: req.user.id },
+    });
+    if (!existing) return res.status(404).json({ error: "Post not found" });
+
+
+    const { title, content, published } = req.body;
+    const post = await prisma.post.update({
+        where: { id },
+        data: {
+            title,
+            content,
+            published: published
+        }
+    })
+    res.json({ post });
 }
 
 export const deletePost = async (req, res) => {
-    
+    await prisma.post.deleteMany({
+        where: { id: Number(req.params.postId), authorId: req.user.id }
+    })
+    res.status(204).send()
 }
