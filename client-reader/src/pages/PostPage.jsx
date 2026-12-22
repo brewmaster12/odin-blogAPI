@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import CommentForm from "../components/CommentForm";
+import { API_URL } from "../api";
 
 export default function PostPage() {
     const { postId } = useParams();
@@ -9,7 +10,7 @@ export default function PostPage() {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        fetch(`http://localhost:3000/posts/${postId}`)
+        fetch(`${API_URL}/posts/${postId}`)
             .then((res) => {
                 if (!res.ok) throw new Error("Post not found");
                 return res.json();

@@ -1,6 +1,7 @@
 // src/pages/Signup.jsx
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { API_URL } from "../api";
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -14,7 +15,7 @@ export default function Signup() {
     setErrors([]);
 
     try {
-      const res = await fetch("http://localhost:3000/sign-up", {
+      const res = await fetch(`${API_URL}/sign-up`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password, passwordConfirmation }),

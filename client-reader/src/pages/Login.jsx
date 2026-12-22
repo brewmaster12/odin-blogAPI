@@ -1,6 +1,7 @@
 // src/pages/Login.jsx
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { API_URL } from "../api";
 
 export default function Login() {
     const navigate = useNavigate();
@@ -13,7 +14,7 @@ export default function Login() {
         setError(null);
 
         try {
-            const res = await fetch("http://localhost:3000/log-in", {
+            const res = await fetch(`${API_URL}/log-in`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ username, password }),

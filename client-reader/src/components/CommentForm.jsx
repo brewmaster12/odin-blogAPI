@@ -1,6 +1,7 @@
 // src/components/CommentForm.jsx
 import { useState } from "react";
 import { Link } from "react-router";
+import { API_URL } from "../api";
 
 export default function CommentForm({ postId, onCommentAdded }) {
   const [content, setContent] = useState("");
@@ -20,7 +21,7 @@ export default function CommentForm({ postId, onCommentAdded }) {
     setError(null);
 
     try {
-      const res = await fetch(`http://localhost:3000/posts/${postId}/comments`, {
+      const res = await fetch(`${API_URL}/posts/${postId}/comments`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
