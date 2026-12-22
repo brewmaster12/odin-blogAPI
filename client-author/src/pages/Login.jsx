@@ -26,6 +26,12 @@ export default function Login() {
                 return;
             }
 
+            const payload = JSON.parse(atob(data.token.split(".")[1]));
+                if (payload.role !== "AUTHOR") {
+                    setError("This site is for authors only");
+                    return;
+                }
+
             localStorage.setItem("token", data.token);
             navigate("/");
         } catch {
