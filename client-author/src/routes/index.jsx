@@ -1,8 +1,9 @@
 import App from '../App.jsx'
-//import Home from "../pages/Home.jsx"
-//import PostPage from "../pages/PostPage.jsx"
 import Login from "../pages/Login.jsx"
 import RequireAuthor from '../components/RequireAuthor.jsx';
+import Dashboard from '../pages/Dashboard.jsx'
+import NewPost from '../pages/EditPost.jsx'
+import EditPost from '../pages/EditPost.jsx'
 
 const routes = [
     {
@@ -14,7 +15,9 @@ const routes = [
             {
                 element: <RequireAuthor />,
                 children: [
-                    {}
+                    { index: true, element: <Dashboard /> },
+                    { path: "posts/new", element: <NewPost /> },
+                    { path: "posts/:postId/edit", element: <EditPost /> },
                 ]
             }
         ],
