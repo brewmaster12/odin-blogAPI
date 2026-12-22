@@ -2,7 +2,7 @@ import App from '../App.jsx'
 import Login from "../pages/Login.jsx"
 import RequireAuthor from '../components/RequireAuthor.jsx';
 import Dashboard from '../pages/Dashboard.jsx'
-import NewPost from '../pages/EditPost.jsx'
+import NewPost from '../pages/NewPost.jsx'
 import EditPost from '../pages/EditPost.jsx'
 
 const routes = [
