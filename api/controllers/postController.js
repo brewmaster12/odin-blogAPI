@@ -10,6 +10,16 @@ export const getPosts = async (req, res) => {
     res.json({ posts });
 }
 
+// this one includes unpublished posts
+export const getAllPosts = async (req, res) => {
+    const posts = await prisma.post.findMany({
+        where: { authorId: req.user.id },
+        orderBy: { createdAt: "desc" },
+        include: { _count: { select: { comments: true } } },
+    });
+    res.json({ posts });
+};
+
 export const createPost = async (req, res) => {
     const { title, content, published } = req.body;
     if (!title || !content) {

@@ -9,6 +9,7 @@ const postRouter = Router();
 // posts
 postRouter.get("/", postController.getPosts)
 postRouter.post("/", authenticate, requireAuthor, postController.createPost)
+postRouter.get("/all", authenticate, requireAuthor, postController.getAllPosts)
 postRouter.get("/:postId", postController.getPost)
 postRouter.put("/:postId", authenticate, requireAuthor, postController.updatePost)
 postRouter.delete("/:postId", authenticate, requireAuthor, postController.deletePost)
