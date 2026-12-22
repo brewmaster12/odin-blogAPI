@@ -13,6 +13,7 @@ postRouter.get("/all", authenticate, requireAuthor, postController.getAllPosts)
 postRouter.get("/:postId", postController.getPost)
 postRouter.put("/:postId", authenticate, requireAuthor, postController.updatePost)
 postRouter.delete("/:postId", authenticate, requireAuthor, postController.deletePost)
+postRouter.get("/:postId/edit", authenticate, requireAuthor, postController.getPostForEdit)
 
 // comments
 postRouter.post("/:postId/comments", authenticate, commentController.makeComment)

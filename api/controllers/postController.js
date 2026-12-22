@@ -20,6 +20,24 @@ export const getAllPosts = async (req, res) => {
     res.json({ posts });
 };
 
+// for editing posts by the author
+export const getPostForEdit = async (req, res) => {
+  const postId = Number(req.params.postId);
+
+  const post = await prisma.post.findFirst({
+    where: { id: postId, authorId: req.user.id },
+    include: {
+      comments: {
+        orderBy: { createdAt: "desc" },
+        include: { user: { select: { username: true } } },
+      },
+    },
+  });
+  if (!post) return res.status(404).json({ error: "Post not found" });
+
+  res.json({ post });
+};
+
 export const createPost = async (req, res) => {
     const { title, content, published } = req.body;
     if (!title || !content) {
