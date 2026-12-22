@@ -1,0 +1,44 @@
+// src/pages/PostPage.jsx
+import { useEffect, useState } from "react";
+import { useParams } from "react-router";
+
+export default function PostPage() {
+    const { postId } = useParams();
+    const [post, setPost] = useState(null);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        fetch(`http://localhost:3000/posts/${postId}`)
+            .then((res) => {
+                if (!res.ok) throw new Error("Post not found");
+                return res.json();
+            })
+            .then((data) => setPost(data.post))
+            .catch((err) => setError(err.message));
+    }, [postId]);
+
+    if (error) return <p>{error}</p>;
+    if (!post) return <p>Loading...</p>
+
+    return (
+        <article>
+            <h1>{post.title}</h1>
+            <p>
+                By {post.author.username} on{" "}
+                {new Date(post.createdAt).toLocaleDateString()}
+            </p>
+            <div>{post.content}</div>
+
+            <section>
+                <h2>Comments ({post.comments.length})</h2>
+                {post.comments.map((c) => (
+                <div key={c.id}>
+                    <strong>{c.user.username}</strong>{" "}
+                    <small>{new Date(c.createdAt).toLocaleString()}</small>
+                    <p>{c.content}</p>
+                </div>
+                ))}
+            </section>
+        </article>
+    )
+}
