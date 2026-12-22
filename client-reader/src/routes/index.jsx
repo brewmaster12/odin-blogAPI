@@ -1,7 +1,8 @@
 import App from '../App.jsx'
-import Home from "./pages/Home.jsx"
-import PostPage from "./pages/PostPage.jsx"
-import Login from "./pages/Login.jsx"
+import Home from "../pages/Home.jsx"
+import PostPage from "../pages/PostPage.jsx"
+import Login from "../pages/Login.jsx"
+import Signup from '../pages/Signup.jsx'
 
 const routes = [
     {
@@ -11,6 +12,7 @@ const routes = [
             { index: true, element: <Home />},
             { path: "posts/:postId", element: <PostPage /> },
             { path: "login", element: <Login /> },
+            { path: "signup", element: <Signup />}
         ],
     },
 ]
